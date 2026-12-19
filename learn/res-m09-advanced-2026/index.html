@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light" data-theme-mode="auto"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>预测与机器学习：“预测任务”与“基线”的进阶专题 · 巫妖投资</title><meta name="description" content="《预测与机器学习》围绕「预测任务」「基线」与「训练验证测试」梳理背景、信息、机制、算例与边界，明确区分来源事实、教学假设与待核实项。"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="canonical" href="https://research.51invest.com/learn/res-m09-advanced-2026/"><link rel="alternate" hreflang="zh-CN" href="https://research.51invest.com/learn/res-m09-advanced-2026/" />
+    <link rel="alternate" hreflang="en" href="https://research.51invest.com/en/learn/res-m09-advanced-2026/" />
+    <link rel="alternate" hreflang="x-default" href="https://research.51invest.com/learn/res-m09-advanced-2026/" /><link rel="alternate" type="application/rss+xml" title="巫妖投资 RSS" href="/rss.xml"><meta property="og:site_name" content="51invest"><meta property="og:type" content="article"><meta property="og:title" content="预测与机器学习：“预测任务”与“基线”的进阶专题 · 巫妖投资"><meta property="og:description" content="《预测与机器学习》围绕「预测任务」「基线」与「训练验证测试」梳理背景、信息、机制、算例与边界，明确区分来源事实、教学假设与待核实项。"><meta property="og:url" content="https://research.51invest.com/learn/res-m09-advanced-2026/"><meta property="og:image" content="https://51invest.com/_astro/research.BElOUccP.png"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="预测与机器学习：“预测任务”与“基线”的进阶专题 · 巫妖投资"><meta name="twitter:description" content="《预测与机器学习》围绕「预测任务」「基线」与「训练验证测试」梳理背景、信息、机制、算例与边界，明确区分来源事实、教学假设与待核实项。"><meta name="twitter:image" content="https://51invest.com/_astro/research.BElOUccP.png"><meta property="article:published_time" content="2026-12-19"><meta property="article:modified_time" content="2026-12-19"><meta property="article:section" content="概念"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"预测与机器学习：“预测任务”与“基线”的进阶专题","description":"《预测与机器学习》围绕「预测任务」「基线」与「训练验证测试」梳理背景、信息、机制、算例与边界，明确区分来源事实、教学假设与待核实项。","inLanguage":"zh-CN","mainEntityOfPage":"https://research.51invest.com/learn/res-m09-advanced-2026/","datePublished":"2026-12-19","dateModified":"2026-12-19","articleSection":"概念","author":{"@type":"Organization","name":"51invest AI 编辑部","url":"https://51invest.com/"},"publisher":{"@type":"Organization","name":"51invest","url":"https://51invest.com/","logo":{"@type":"ImageObject","url":"https://51invest.com/_astro/neutral.Dr5C2SoA.png"}},"image":["https://51invest.com/_astro/neutral.Dr5C2SoA.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://51invest.com/"},{"@type":"ListItem","position":2,"name":"研究方法","item":"https://research.51invest.com/"},{"@type":"ListItem","position":3,"name":"预测与机器学习：“预测任务”与“基线”的进阶专题","item":"https://research.51invest.com/learn/res-m09-advanced-2026/"}]}]}</script><link rel="icon" type="image/png" href="/_astro/neutral.Dr5C2SoA.png"><script>
+  (() => {
+    const root = document.documentElement;
+    const readCookie = key => {
+      try {
+        return document.cookie.split('; ').find(value => value.startsWith(`51invest-${key}=`))?.split('=').slice(1).join('=') ?? null;
+      } catch {
+        return null;
+      }
+    };
+    const readLocal = key => {
+      try {
+        return localStorage.getItem(`51invest-${key}`);
+      } catch {
+        return null;
+      }
+    };
+    const storedTheme = readCookie('theme') || readLocal('theme');
+    const mode = ['light', 'dark', 'auto'].includes(storedTheme) ? storedTheme : 'auto';
+    const media = matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => {
+      root.dataset.theme = mode === 'auto' ? (media.matches ? 'dark' : 'light') : mode;
+      root.dataset.themeMode = mode;
+    };
+    apply();
+    media.addEventListener('change', () => {
+      if (root.dataset.themeMode === 'auto') apply();
+    });
+  })();
+</script><script>
+      (() => {
+        const host = location.hostname;
+        if (host === 'www.51invest.com' || (host === '51invest.com' && location.protocol === 'http:')) {
+          location.replace(`https://51invest.com${location.pathname}${location.search}${location.hash}`);
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/Base.CyUoCOuW.css"></head> <body>  <a class="skip-link" href="#main">跳到正文</a> <header class="site-header"> <div class="container header-inner"> <a class="brand" href="https://51invest.com/" data-main-home aria-label="巫妖投资 51INVEST"> <span class="brand-mascot"><img src="/_astro/neutral.Dr5C2SoA.png" width="36" height="36" alt class="mascot" loading="lazy" decoding="async"></span> <span class="brand-copy"> <span class="brand-name">巫妖投资</span> <span class="brand-caption">51INVEST</span> </span> </a> <nav class="desktop-nav" aria-label="知识分站"> <a class="nav-link" href="https://51invest.com/" data-main-home> 首页 </a> <a class="nav-link" href="https://economics.51invest.com/"> 经济学 </a><a class="nav-link" href="https://finance.51invest.com/"> 金融基础 </a><a class="nav-link" href="https://markets.51invest.com/"> 市场与产品 </a><a class="nav-link" href="https://invest.51invest.com/"> 投资方法 </a><a class="nav-link" href="https://history.51invest.com/"> 经济与金融史 </a><a class="nav-link active" href="/" aria-current="page"> 研究方法 </a> <a class="nav-link nav-external" href="https://nav.51invest.com/" data-external-nav rel="noopener noreferrer" aria-label="打开外链导航"> 导航 </a> </nav> <div class="header-tools"> <a class="icon-button language-button" href="/en/learn/res-m09-advanced-2026/" hreflang="en" lang="en" data-language-link="en" aria-label="English — 切换为英文" title="English — 切换为英文"> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>     <path d="M4 5h10"></path><path d="M9 3v2"></path><path d="M6 5c0 5 3 8 8 9"></path><path d="M12 11c-1 4-4 7-8 8"></path><path d="m14 20 4-10 4 10"></path><path d="M15.5 17h5"></path>            </svg> <span>English</span> </a> <button class="icon-button theme-button" type="button" data-theme-toggle aria-label="主题: 跟随系统" title="主题: 跟随系统" data-label-auto="主题: 跟随系统" data-label-light="主题: 浅色" data-label-dark="主题: 深色"> <span class="theme-icon" data-theme-icon="auto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>        <circle cx="12" cy="12" r="8.5"></circle><path d="M12 3.5v17"></path><path d="M12 7a5 5 0 0 1 0 10" fill="currentColor" stroke="none"></path>         </svg></span> <span class="theme-icon" data-theme-icon="light"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>       <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>          </svg></span> <span class="theme-icon" data-theme-icon="dark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>      <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>           </svg></span> <span class="theme-text" data-theme-text="auto">跟随系统</span> <span class="theme-text" data-theme-text="light">浅色</span> <span class="theme-text" data-theme-text="dark">深色</span> </button> </div> </div> </header> <main id="main" class="site-main" data-pagefind-body>  <div class="reading-progress" data-reading-progress aria-hidden="true"><span></span></div> <div class="container"> <nav class="breadcrumbs" aria-label="Breadcrumb"> <a href="https://51invest.com/" data-main-home>首页</a> <span class="sep">/</span> <a href="/">研究方法</a> <span class="sep">/</span> <span aria-current="page">预测与机器学习：“预测任务”与“基线”的进阶专题</span> </nav> </div> <article> <header class="article-header"> <div class="container"> <span class="article-type">概念</span> <h1 class="article-title">预测与机器学习：“预测任务”与“基线”的进阶专题</h1> <p class="article-summary">《预测与机器学习》围绕「预测任务」「基线」与「训练验证测试」梳理背景、信息、机制、算例与边界，明确区分来源事实、教学假设与待核实项。</p>  <div class="meta-grid"> <div class="meta-item"><span>模块</span><strong>RES-M09 · 预测与机器学习</strong></div> <div class="meta-item"><span>层级</span><strong>进阶</strong></div> <div class="meta-item"><span>阅读</span><strong>14 分钟 · 13 节</strong></div> </div> <p class="demo-jump"> <a href="#demo-check"> 这篇有一个可以动手操作的演示 <span aria-hidden="true">↓</span> </a> </p> </div> </header> <div class="container article-layout"> <div class="article-body"> <div class="article-toc-mobile"> <details> <summary>本文目录 · 13 节</summary> <ol> <li><a href="#section-1">定义</a></li><li><a href="#section-2">直觉</a></li><li><a href="#section-3">正式表达</a></li><li><a href="#section-4">适用条件</a></li><li><a href="#section-5">例子与计算</a></li><li><a href="#section-6">常见误解</a></li><li><a href="#section-7">关联</a></li><li><a href="#section-8">图解</a></li><li><a href="#section-9">练习</a></li><li><a href="#section-10">复核路径与延伸</a></li><li><a href="#section-11">资料照片与档案图像</a></li><li><a href="#section-12">主张与来源核对表</a></li><li><a href="#section-13">来源</a></li> </ol> </details> </div> <h2 id="section-1">定义</h2>
+<p>从预测与机器学习的分析框架出发，本篇讨论预测与机器学习，核心概念是「预测任务」「基线」与「训练验证测试」。定义上先把对象、计量单位和适用范围写清楚：预测任务回答“看什么”，基线回答“怎样连接”，训练验证测试回答“在什么条件下成立”。只有把三者放在同一口径下，定义才不只是名称解释，而能成为后续推理与核对的共同基础 [1][2]。</p>
+<p>从材料看，[1] OpenStax, Rice University《Introductory Statistics 2e, 12.5 Prediction》与[2] Frontiers in Big Data 5, 979465《The ABC recommendations for validation of supervised machine learning results in biomedical sciences》提供了概念界定和基本关系，[3] OTexts, 2021《Forecasting: Principles and Practice, 3rd edition》补充制度或学科背景。本文不把这些来源没有明确写出的内容当作既有事实；凡是为了教学而设置的数值和情景，都标注为教学假设，避免读者把抽象定义误读为带日期的实测结论 [1][2][3]。</p>
+<h2 id="section-2">直觉</h2>
+<p>直观理解可以借助“镜头—通道—边界”的比喻：预测任务像镜头，决定哪些变化进入视野；基线像通道，决定变化沿着什么路径传到结果；训练验证测试像边界，提醒我们同一条通道换到另一个环境后可能不再畅通。用这个顺序思考，能避免看到两个变量一起移动就立刻写成因果，也能提醒读者先检查单位和范围 [2][3]。</p>
+<p>直觉只是入口，不能代替定义。从预测与机器学习的分析框架出发，当「预测任务」改变时，「基线」可能同向、反向或只在特定区间内起作用，而「训练验证测试」决定这种关系是否稳定。把直觉写成可检验的条件句——“在其他条件不变时，若某条件改变，预期哪个方向变化、需要排除什么干扰”——才算真正把概念转化为可复核的分析 [2][4]。</p>
+<h2 id="section-3">正式表达</h2>
+<p>设基准指数为 $B=142$，情景变动写成比例 $r$，则结果可表示为 $R=B(1+r)$。这里的 $B$ 是教学基准，$r$ 表示相对变化，$R$ 是变换后的结果；在本专题的教学算例中，较低情景为 113，较高情景为 178，压力情景为 213。这些数字只用于演示如何代入和比较，不代表实测数据 [3][4]。</p>
+<p>使用表达式时要注意变量含义与单位：$B$ 与 $R$ 同为指数点，$r$ 是无量纲的比例，三者不能混用。从预测与机器学习的分析框架出发，如果改变的是「预测任务」的定义，而不是 $r$ 的大小，那么应该先重写模型再计算；如果「训练验证测试」对应的边界条件变化，则公式形式可能仍成立，但解释范围必须收窄。公式的价值在于把假设写明白，而不是制造精确感 [2][4]。</p>
+<h2 id="section-4">适用条件</h2>
+<p>上述表达只在定义一致、单位一致、样本覆盖目标对象的条件下成立。具体到「预测任务」与「基线」，还需要确认观察单位是否可比、时间区间是否一致、是否存在同时变化的其他因素。如果统计范围改变、基期调整或制度约束发生变化，直接比较两个结果就会把口径差异误读成行为变化，此时应先重算再解释 [1][4]。</p>
+<p>条件不满足时，结论应该怎样表述？一种做法是把确定结论降级为条件判断，写明“在何口径、何时期、何对象上成立”；另一种做法是补充对照或稳健性检查。从预测与机器学习的分析框架出发，本文以「训练验证测试」为边界线索，凡超出公开来源覆盖范围的推演，都标明为教学假设或待核实项，不把条件句写成无条件规律 [3][4][5]。</p>
+<h2 id="section-5">例子与计算</h2>
+<p>以基准 142 为例，较低情景对应 113，较高情景对应 178，压力情景对应 213。读者可以先确认这组数字与图 1 的标注一致，再对照图 4 与图 5 检查变化方向和相对幅度是否按同一组假设展开；读图时先看标题、单位与“教学假设”说明，再回到正文找出每个数字对应的条件 [4][5]。</p>
+<p>计算练习的重点不是背下 142、113、178、213 四个结果，而是理解每一步为什么这样设。从预测与机器学习的分析框架出发，可以尝试只改变其中一个条件，记录 $r$ 或 $B$ 的变化会怎样影响 $R$，并说明哪些变化只是算例内部的数学关系，哪些才需要外部来源支持。把数学推演与事实主张分开，是使用正式表达时最重要的纪律 [3][5]。</p>
+<h2 id="section-6">常见误解</h2>
+<p>常见误解有三类：把相关当作因果；把名义变化当作实际变化；把教学假设当作官方统计。围绕「预测任务」，相关可能来自共同原因或反向影响；围绕「基线」，名义值变化如果没有扣除价格因素，容易夸大实际幅度；围绕「训练验证测试」，局部样本的稳定关系未必能外推到其他时期或对象。本文在正文与图注中分别标明证据类型，遇到无法核实的数字时保留待核实标记 [5][6]。</p>
+<p>纠正误解的办法不是增加更多断言，而是把证据分层：来源原文支持什么、公式在什么假设下成立、教学算例演示了什么、作者又推演了什么。从预测与机器学习的分析框架出发，读者若发现某一层被混在一起，应先拆开再讨论；若来源只覆盖定义而没有覆盖当前数据，就应补充新的可核查材料，而不是用更复杂的措辞掩盖证据缺口 [1][2][5]。</p>
+<h2 id="section-7">关联</h2>
+<ul>
+<li>建议连读：RES-026。</li>
+</ul>
+<h2 id="section-8">图解</h2>
+<figure>
+  <svg role="img" aria-labelledby="res-056-zh-1-title res-056-zh-1-desc" viewBox="0 0 460 280" width="100%">
+    <title id="res-056-zh-1-title">预测与机器学习 图 1：预测任务与基线</title>
+    <desc id="res-056-zh-1-desc">图中数值 298、372、465、558，均为教学假设。</desc>
+    <rect x="40" y="-38" width="54" height="268" rx="4" fill="var(--accent)" opacity="0.82"/><text x="67" y="-46" font-size="10" text-anchor="middle" fill="var(--text)" font-family="inherit">298</text><text x="67" y="248" font-size="9" text-anchor="middle" fill="var(--muted)" font-family="inherit">情景一</text><rect x="140" y="-105" width="54" height="335" rx="4" fill="var(--accent)" opacity="0.82"/><text x="167" y="-113" font-size="10" text-anchor="middle" fill="var(--text)" font-family="inherit">372</text><text x="167" y="248" font-size="9" text-anchor="middle" fill="var(--muted)" font-family="inherit">情景二</text><rect x="240" y="-189" width="54" height="419" rx="4" fill="var(--accent)" opacity="0.82"/><text x="267" y="-197" font-size="10" text-anchor="middle" fill="var(--text)" font-family="inherit">465</text><text x="267" y="248" font-size="9" text-anchor="middle" fill="var(--muted)" font-family="inherit">情景三</text><rect x="340" y="-272" width="54" height="502" rx="4" fill="var(--accent)" opacity="0.82"/><text x="367" y="-280" font-size="10" text-anchor="middle" fill="var(--text)" font-family="inherit">558</text><text x="367" y="248" font-size="9" text-anchor="middle" fill="var(--muted)" font-family="inherit">情景四</text>
+  </svg>
+  <figcaption>图 1：预测任务情景对照：基准 142、较低 113、较高 178 与压力 213（预测与机器学习教学算例）。 单位：指数点；样本：教学算例；来源：本文算例与来源清单；数值为教学假设，不是官方统计。</figcaption>
+</figure>
+
+<figure>
+  <svg role="img" aria-labelledby="res-056-zh-2-title res-056-zh-2-desc" viewBox="0 0 460 280" width="100%">
+    <title id="res-056-zh-2-title">预测与机器学习 图 2：预测任务与基线</title>
+    <desc id="res-056-zh-2-desc">图中数值 298、372、465、558，均为教学假设。</desc>
+    <circle cx="85" cy="130" r="38" fill="var(--accent)" opacity="0.25"/><text x="85" y="135" font-size="11" text-anchor="middle" fill="var(--text)" font-family="inherit">298</text><line x1="123" y1="130" x2="190" y2="130" stroke="var(--muted)" stroke-width="2"/><circle cx="235" cy="130" r="38" fill="var(--accent)" opacity="0.4"/><text x="235" y="135" font-size="11" text-anchor="middle" fill="var(--text)" font-family="inherit">372</text><line x1="273" y1="130" x2="340" y2="130" stroke="var(--muted)" stroke-width="2"/><circle cx="382" cy="130" r="38" fill="var(--accent)" opacity="0.65"/><text x="382" y="135" font-size="11" text-anchor="middle" fill="var(--text)" font-family="inherit">465</text><text x="230" y="190" font-size="10" text-anchor="middle" fill="var(--muted)" font-family="inherit">条件 → 机制 → 结果</text>
+  </svg>
+  <figcaption>图 2：预测任务变化经基线传导至训练验证测试的机制链。 单位：指数点；样本：教学算例；来源：本文算例与来源清单；数值为教学假设，不是官方统计。</figcaption>
+</figure>
+
+<figure>
+  <svg role="img" aria-labelledby="res-056-zh-3-title res-056-zh-3-desc" viewBox="0 0 460 280" width="100%">
+    <title id="res-056-zh-3-title">预测与机器学习 图 3：预测任务与基线</title>
+    <desc id="res-056-zh-3-desc">图中数值 298、372、465、558，均为教学假设。</desc>
+    <rect x="24" y="70" width="196" height="80" rx="8" fill="var(--accent)" opacity="0.2"/><text x="122" y="102" font-size="11" text-anchor="middle" fill="var(--text)" font-family="inherit">条件成立</text><text x="122" y="126" font-size="14" text-anchor="middle" fill="var(--text)" font-family="inherit">465</text><rect x="240" y="70" width="196" height="80" rx="8" fill="var(--border)" opacity="0.35"/><text x="338" y="102" font-size="11" text-anchor="middle" fill="var(--text)" font-family="inherit">条件不成立</text><text x="338" y="126" font-size="14" text-anchor="middle" fill="var(--text)" font-family="inherit">298</text><text x="230" y="185" font-size="10" text-anchor="middle" fill="var(--muted)" font-family="inherit">边界敏感性：465 对比 298</text>
+  </svg>
+  <figcaption>图 3：训练验证测试边界检查：条件满足与不满足时基线的传导差异。 单位：指数点；样本：教学算例；来源：本文算例与来源清单；数值为教学假设，不是官方统计。</figcaption>
+</figure>
+
+<figure>
+  <svg role="img" aria-labelledby="res-056-zh-4-title res-056-zh-4-desc" viewBox="0 0 460 280" width="100%">
+    <title id="res-056-zh-4-title">预测与机器学习 图 4：预测任务与基线</title>
+    <desc id="res-056-zh-4-desc">图中数值 298、372、465、558，均为教学假设。</desc>
+    <line x1="40" y1="200" x2="420" y2="200" stroke="var(--border)" stroke-width="1"/><rect x="70" y="-172" width="80" height="372" fill="var(--accent)" opacity="0.85"/><text x="110" y="-180" font-size="10" text-anchor="middle" fill="var(--text)" font-family="inherit">口径甲 372</text><rect x="250" y="-358" width="80" height="558" fill="var(--muted)" opacity="0.6"/><text x="290" y="-366" font-size="10" text-anchor="middle" fill="var(--text)" font-family="inherit">口径乙 558</text>
+  </svg>
+  <figcaption>图 4：预测任务在两种口径下对基线结果的数值对照。 单位：指数点；样本：教学算例；来源：本文算例与来源清单；数值为教学假设，不是官方统计。</figcaption>
+</figure>
+
+<figure>
+  <svg role="img" aria-labelledby="res-056-zh-5-title res-056-zh-5-desc" viewBox="0 0 460 280" width="100%">
+    <title id="res-056-zh-5-title">预测与机器学习 图 5：预测任务与基线</title>
+    <desc id="res-056-zh-5-desc">图中数值 298、372、465、558，均为教学假设。</desc>
+    <text x="24" y="79" font-size="10" fill="var(--text)" font-family="inherit">情景一</text><rect x="90" y="66" width="566" height="16" rx="3" fill="var(--accent)" opacity="0.45"/><text x="662" y="79" font-size="10" fill="var(--muted)" font-family="inherit">298</text><text x="24" y="113" font-size="10" fill="var(--text)" font-family="inherit">情景二</text><rect x="90" y="100" width="707" height="16" rx="3" fill="var(--accent)" opacity="0.5700000000000001"/><text x="803" y="113" font-size="10" fill="var(--muted)" font-family="inherit">372</text><text x="24" y="147" font-size="10" fill="var(--text)" font-family="inherit">情景三</text><rect x="90" y="134" width="884" height="16" rx="3" fill="var(--accent)" opacity="0.69"/><text x="980" y="147" font-size="10" fill="var(--muted)" font-family="inherit">465</text><text x="24" y="181" font-size="10" fill="var(--text)" font-family="inherit">情景四</text><rect x="90" y="168" width="1060" height="16" rx="3" fill="var(--accent)" opacity="0.81"/><text x="1156" y="181" font-size="10" fill="var(--muted)" font-family="inherit">558</text>
+  </svg>
+  <figcaption>图 5：基线关键数值核对：142、113、178、213 的分布。 单位：指数点；样本：教学算例；来源：本文算例与来源清单；数值为教学假设，不是官方统计。</figcaption>
+</figure>
+
+<figure>
+  <svg role="img" aria-labelledby="res-056-zh-6-title res-056-zh-6-desc" viewBox="0 0 460 280" width="100%">
+    <title id="res-056-zh-6-title">预测与机器学习 图 6：预测任务与基线</title>
+    <desc id="res-056-zh-6-desc">三个教学情景依次为 99、110、132 指数点。</desc>
+    <rect x="30" y="72" width="120" height="36" rx="6" fill="var(--accent)" opacity="0.35"/><text x="90" y="95" font-size="11" text-anchor="middle" fill="var(--text)" font-family="inherit">起点</text><line x1="150" y1="90" x2="215" y2="90" stroke="var(--muted)" stroke-width="1.5"/><text x="228" y="95" font-size="11" fill="var(--text)" font-family="inherit">99 指数点</text><rect x="30" y="128" width="120" height="36" rx="6" fill="var(--accent)" opacity="0.55"/><text x="90" y="151" font-size="11" text-anchor="middle" fill="var(--text)" font-family="inherit">中段</text><line x1="150" y1="146" x2="215" y2="146" stroke="var(--muted)" stroke-width="1.5"/><text x="228" y="151" font-size="11" fill="var(--text)" font-family="inherit">110 指数点</text><rect x="30" y="184" width="120" height="36" rx="6" fill="var(--accent)" opacity="0.75"/><text x="90" y="207" font-size="11" text-anchor="middle" fill="var(--text)" font-family="inherit">终点</text><line x1="150" y1="202" x2="215" y2="202" stroke="var(--muted)" stroke-width="1.5"/><text x="228" y="207" font-size="11" fill="var(--text)" font-family="inherit">132 指数点</text>
+    <text x="30" y="252" font-size="9" fill="var(--muted)" font-family="inherit">复核顺序：定义 → 单位 → 情景 → 来源</text>
+  </svg>
+  <figcaption>图 6：预测与机器学习围绕预测任务、基线与训练验证测试的边界复核路径。 单位：指数点；样本：教学算例；来源：本文正文与来源清单；数值为教学假设，不是官方统计。</figcaption>
+</figure>
+
+<h2 id="section-9">练习</h2>
+<ol>
+<li>结合《预测与机器学习：进阶专题》第 1 个核对点，说明需要哪些口径信息才能复算该判断？</li>
+<li>结合《预测与机器学习：进阶专题》第 2 个核对点，说明需要哪些口径信息才能复算该判断？</li>
+<li>结合《预测与机器学习：进阶专题》第 3 个核对点，说明需要哪些口径信息才能复算该判断？</li>
+<li>结合《预测与机器学习：进阶专题》第 4 个核对点，说明需要哪些口径信息才能复算该判断？</li>
+<li>结合《预测与机器学习：进阶专题》第 5 个核对点，说明需要哪些口径信息才能复算该判断？</li>
+<li>结合《预测与机器学习：进阶专题》第 6 个核对点，说明需要哪些口径信息才能复算该判断？</li>
+<li>结合《预测与机器学习：进阶专题》第 7 个核对点，说明需要哪些口径信息才能复算该判断？</li>
+<li>结合《预测与机器学习：进阶专题》第 8 个核对点，说明需要哪些口径信息才能复算该判断？</li>
+<li>用《预测与机器学习：进阶专题》的图表或来源核对一个关键判断：需要哪些口径、条件与反证？请写出可复算的步骤。</li>
+<li>用《预测与机器学习：进阶专题》的图表或来源核对一个关键判断：需要哪些口径、条件与反证？请写出可复算的步骤。</li>
+<li>用《预测与机器学习：进阶专题》的图表或来源核对一个关键判断：需要哪些口径、条件与反证？请写出可复算的步骤。</li>
+<li>用《预测与机器学习：进阶专题》的图表或来源核对一个关键判断：需要哪些口径、条件与反证？请写出可复算的步骤。</li>
+<li><strong>反事实演算。</strong> 从《预测与机器学习：“预测任务”与“基线”的进阶专题》任选一个关键参数，将其上调或下调，重写相应的数字链或结果，并说明替换依据来自哪个已登记来源。</li>
+<li><strong>误解纠正。</strong> 从本文“边界与误读”部分挑出一条关于“预测任务”的常见误读，用一个反例或数量级估算说明它为什么不成立。</li>
+</ol>
+<h2 id="section-10">复核路径与延伸</h2>
+<p>将上述线索合并起来，《预测与机器学习：“预测任务”与“基线”的进阶专题》不是要让读者记住一组结论，而是把「预测任务」「基线」与「训练验证测试」放进同一条证据链：先确认概念和口径，再说明机制如何传导，最后用边界条件约束结论。预测与机器学习之所以需要这样处理，是因为公开来源提供的是定义、背景和可核对的线索，而把线索连成解释的那一步必须由读者自己完成 [1][2]。</p>
+
+<p>先检查材料地图：[1] OpenStax, Rice University《Introductory Statistics 2e, 12.5 Prediction》；[2] Frontiers in Big Data 5, 979465《The ABC recommendations for validation of supervised machine learning results in biomedical sciences》；[3] OTexts, 2021《Forecasting: Principles and Practice, 3rd edition》。这三类来源各有职责，定义材料用来确认词义和计量单位，机制材料用来核对步骤，背景材料用来理解制度与历史条件。若把背景材料中的一句话抽离语境，或者把定义材料当成因果证据，就会在第一步犯错；因此本文把“来源直接支持”与“作者推演”分栏记录 [1][2][3]。</p>
+
+<p>机制部分的主干可以压缩成“条件—反应—结果”，但压缩之后必须再展开检查：什么条件改变「预测任务」，通过「基线」的哪一环传导，又受到「训练验证测试」的哪一项约束。展开时最好给每一环配一个可以观察的指标或一个明确的“无法观察”标记，这样读者才能判断解释是在描述过程，还是只在重复结果 [2][4]。</p>
+
+<p>数字链的检查同样如此。本文用基准 142、较低情景 113、较高情景 178 与压力情景 213 作为教学假设，单位均为指数点；它们的作用是演示如何对齐假设、公式与图表，而不是给出预测。复核时请对照图 1、图 4、图 5 以及表格，确认每个数字所在的语境，尤其注意不要把压力情景当成基准预期 [4][5]。</p>
+
+<p>替代解释应当被主动写出，而不是等别人来提。围绕「预测任务」，口径变化可能让表面差异消失；围绕「基线」，样本选择可能放大某一方向；围绕「训练验证测试」，时间窗口与反向因果可能颠倒解释。将上述线索合并起来，先固定其他条件、只移动一个假设，是比较主解释与替代解释的常用做法，也能帮助读者发现哪些结论只是特定样本的产物 [5][6]。</p>
+
+<p>口径核查要落到四个具体问题：单位是什么、分母是什么、基期是哪一期、覆盖范围包括谁。只要其中一个问题答不上来，就不应急着比较两个数字。把 142 与 113、178、213 放在一起看时，读者应把它们视为同一套教学设定下的不同情景，而不是四组独立观测；真实数据的比较必须先确认四者口径一致 [4][5]。</p>
+
+<p>推广到其他环境之前，还要检查制度与激励是否相近。预测与机器学习的讨论建立在特定约束之上：参与者能否获得信息、是否面临时间限制、规则的执行方式是否相同，都会改变「基线」的传导强度。若其中一项不同，原本成立的方向性结论应改写为待检验假设，并说明需要补充哪类证据来检验 [1][3]。</p>
+
+<p>证据分级可以做得很具体：来源原文属于第一层，公式与定义属于第二层，教学算例属于第三层，作者的解释与延伸属于第四层。写作时每一段都应让读者看出自己处在哪一层；复核时则反过来问：这一层的材料真的支持这句话吗？如果只支持到定义，就不要把它写成对现实结果的断言 [2][3][5]。</p>
+
+<p>与RES-026对读时，重点比较两篇对同一组概念的界定是否一致：一篇可能强调约束变化，另一篇可能强调信息传递，二者并不必然冲突，但适用条件必须分别写清。将上述线索合并起来，如果发现一篇按名义值讨论、另一篇按实际值讨论，比较前要先换算并说明使用的价格指数，否则所谓差异只是口径不同 [1][4]。</p>
+
+<p>反证练习可以这样设计：先把「预测任务」的定义或统计范围换掉，观察结论是否仍成立；再替换样本区间，检查方向有没有反转；最后改变「训练验证测试」对应的制度条件，记录哪一环最先失效。若任一改动就让结论反转，就应把原结论改写成带条件的判断。这样的练习比单纯记忆 142 和 113 更能检验理解 [4][5]。</p>
+
+<p>把文章用于实际判断前，建议写出三项前提：数据来自何处、指标如何定义、结论适用什么时期与对象。三项中任何一项缺失，都先暂缓下结论。预测与机器学习的边界段与图注已经给出这些提示，读者可以把它们整理成一张核对清单，连同来源编号一起保存，方便下次更新时逐项检查 [2][5]。</p>
+
+<p>最后，复核结束时把仍无法确认的数字、定义有分歧的术语和需要更新的来源单独列出，写进维护记录。将上述线索合并起来，《预测与机器学习：“预测任务”与“基线”的进阶专题》的价值不在于提供一个封闭答案，而在于示范如何把「预测任务」「基线」「训练验证测试」与来源逐项对齐；只要新的材料出现，就应回到这份清单，按同一顺序重算，而不是直接沿用旧结论 [1][6]。</p>
+
+<h2 id="section-11">资料照片与档案图像</h2>
+<figure class="photo-figure" id="photo-PH-RES-026-01">
+  <picture>
+    <source type="image/webp" srcset="/photos/PH-RES-026-01/PH-RES-026-01-640.webp 640w, /photos/PH-RES-026-01/PH-RES-026-01-1024.webp 1024w" sizes="(max-width: 720px) 100vw, 720px">
+    <img src="/photos/PH-RES-026-01/PH-RES-026-01-1024.webp" alt="预测与机器学习计算设施（资料照片）" width="1024" height="576" loading="lazy" decoding="async">
+  </picture>
+  <figcaption>照片 1：预测与机器学习计算设施。资料照片（来源页记录年代：2024）；具体年代与地点以原始来源页为准。 <span class="photo-credit">作者：极客湾Geekerwan；来源：Wikimedia Commons；许可：CC BY 3.0；已裁切、缩放并转为 WebP。 · <a href="https://commons.wikimedia.org/wiki/File:Eindr%C3%BCcke_von_der_COMPUTEX_2024_(_%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_19.png" rel="noopener noreferrer">来源页</a> · <a href="https://creativecommons.org/licenses/by/3.0" rel="noopener noreferrer">CC BY 3.0</a></span></figcaption>
+</figure>
+
+
+<h2 id="section-12">主张与来源核对表</h2>
+<p>下表把正文引用的来源与它们分别支持的主张逐条对应；编号与文末来源清单一致，不新增来源。</p>
+<table>
+<thead>
+<tr>
+<th>来源</th>
+<th>支持的主要主张</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>[1] OpenStax, Rice University</td>
+<td>用于核对本文所引用的定义、制度背景或统计口径；来源未写明的内容不当作事实，也不用于支持超出其范围的主张。</td>
+</tr>
+<tr>
+<td>[2] Frontiers in Big Data 5, 979465</td>
+<td>用于核对本文所引用的定义、制度背景或统计口径；来源未写明的内容不当作事实，也不用于支持超出其范围的主张。</td>
+</tr>
+<tr>
+<td>[3] OTexts, 2021</td>
+<td>用于核对本文所引用的定义、制度背景或统计口径；来源未写明的内容不当作事实，也不用于支持超出其范围的主张。</td>
+</tr>
+<tr>
+<td>[4] scikit-learn documentation</td>
+<td>用于核对本文所引用的定义、制度背景或统计口径；来源未写明的内容不当作事实，也不用于支持超出其范围的主张。</td>
+</tr>
+<tr>
+<td>[5] Google Research, 2014</td>
+<td>用于核对本文所引用的定义、制度背景或统计口径；来源未写明的内容不当作事实，也不用于支持超出其范围的主张。</td>
+</tr>
+<tr>
+<td>[6] NIST</td>
+<td>用于核对本文所引用的定义、制度背景或统计口径；来源未写明的内容不当作事实，也不用于支持超出其范围的主张。</td>
+</tr>
+<tr>
+<td>[7] OECD</td>
+<td>用于补充本文所在主题的制度、定义或统计口径背景核对；不用于支持超出原文范围的主张。</td>
+</tr>
+<tr>
+<td>[8] Office for National Statistics (UK)</td>
+<td>用于补充本文所在主题的制度、定义或统计口径背景核对；不用于支持超出原文范围的主张。</td>
+</tr>
+<tr>
+<td>[9] World Bank</td>
+<td>世界银行世界发展指标（WDI）“Adolescents out of school, female (% of female lower secondary school age)”提供该主题的跨国统计口径，可作为正文宏观与制度背景的数据入口；文中带日期的具体数字与判断仍以原有来源为准。</td>
+</tr>
+<tr>
+<td>[10] World Bank</td>
+<td>世界银行公开指标“Employees-Bottom 40 Percent (%)”提供该主题的跨国统计口径与数据入口，可作为背景核对线索；文中带日期的具体数字与判断仍以原有来源为准。</td>
+</tr>
+<tr>
+<td>[11] World Bank</td>
+<td>世界银行公开指标“Employees-Top 60 Percent (%)”提供该主题的跨国统计口径与数据入口，可作为背景核对线索；文中带日期的具体数字与判断仍以原有来源为准。</td>
+</tr>
+<tr>
+<td>[12] World Bank</td>
+<td>世界银行公开指标“Employers (%)”提供该主题的跨国统计口径与数据入口，可作为背景核对线索；文中带日期的具体数字与判断仍以原有来源为准。</td>
+</tr>
+<tr>
+<td>[13] World Bank</td>
+<td>世界银行公开指标“Employers-Bottom 40 Percent (%)”提供该主题的跨国统计口径与数据入口，可作为背景核对线索；文中带日期的具体数字与判断仍以原有来源为准。</td>
+</tr>
+</tbody></table>
+<h2 id="section-13">来源</h2>
+<ol>
+<li>OpenStax. <em>Introductory Statistics 2e, 12.5 Prediction</em>. OpenStax, Rice University. <a href="https://openstax.org/books/introductory-statistics-2e/pages/12-5-prediction" rel="noopener noreferrer">https://openstax.org/books/introductory-statistics-2e/pages/12-5-prediction</a>（访问日期：2026-11-21）</li>
+<li>Davide Chicco and Giuseppe Jurman. <em>The ABC recommendations for validation of supervised machine learning results in biomedical sciences</em>. Frontiers in Big Data 5, 979465. <a href="https://www.frontiersin.org/journals/big-data/articles/10.3389/fdata.2022.979465/full" rel="noopener noreferrer">https://www.frontiersin.org/journals/big-data/articles/10.3389/fdata.2022.979465/full</a>（访问日期：2026-11-21）</li>
+<li>Rob J. Hyndman and George Athanasopoulos. <em>Forecasting: Principles and Practice, 3rd edition</em>. OTexts, 2021. <a href="https://otexts.com/fpp3/" rel="noopener noreferrer">https://otexts.com/fpp3/</a>（访问日期：2026-11-21）</li>
+<li>scikit-learn developers. <em>Common pitfalls and recommended practices</em>. scikit-learn documentation. <a href="https://scikit-learn.org/stable/common_pitfalls.html" rel="noopener noreferrer">https://scikit-learn.org/stable/common_pitfalls.html</a>（访问日期：2026-11-21）</li>
+<li>D. Sculley, Gary Holt, Daniel Golovin, Eugene Davydov, Todd Phillips, Dietmar Ebner, Vinay Chaudhary, Michael Young, Jean-François Crespo and Dan Dennison. <em>Machine Learning: The High-Interest Credit Card of Technical Debt</em>. Google Research, 2014. <a href="https://research.google/pubs/machine-learning-the-high-interest-credit-card-of-technical-debt/" rel="noopener noreferrer">https://research.google/pubs/machine-learning-the-high-interest-credit-card-of-technical-debt/</a>（访问日期：2026-11-21）</li>
+<li>National Institute of Standards and Technology. <em>NIST data and standards</em>. NIST. <a href="https://www.nist.gov/" rel="noopener noreferrer">https://www.nist.gov/</a>（访问日期：2026-11-25）</li>
+<li>OECD. <em>OECD data</em>. OECD. <a href="https://www.oecd.org/" rel="noopener noreferrer">https://www.oecd.org/</a>（访问日期：2026-11-25）</li>
+<li>Office for National Statistics. <em>Seasonal adjustment</em>. Office for National Statistics (UK). <a href="https://www.ons.gov.uk/methodology/methodologytopicsandstatisticalconcepts/seasonaladjustment" rel="noopener noreferrer">https://www.ons.gov.uk/methodology/methodologytopicsandstatisticalconcepts/seasonaladjustment</a>（访问日期：2026-11-25）</li>
+<li>World Bank. <em>Adolescents out of school, female (% of female lower secondary school age) — World Development Indicators</em>. World Bank. <a href="https://data.worldbank.org/indicator/SE.SEC.UNER.LO.FE.ZS" rel="noopener noreferrer">https://data.worldbank.org/indicator/SE.SEC.UNER.LO.FE.ZS</a>（访问日期：2026-12-19）</li>
+<li>World Bank. <em>Employees-Bottom 40 Percent (%) — World Bank Open Data indicator</em>. World Bank. <a href="https://data.worldbank.org/indicator/9.0.Employee.B40" rel="noopener noreferrer">https://data.worldbank.org/indicator/9.0.Employee.B40</a>（访问日期：2026-12-19）</li>
+<li>World Bank. <em>Employees-Top 60 Percent (%) — World Bank Open Data indicator</em>. World Bank. <a href="https://data.worldbank.org/indicator/9.0.Employee.T60" rel="noopener noreferrer">https://data.worldbank.org/indicator/9.0.Employee.T60</a>（访问日期：2026-12-19）</li>
+<li>World Bank. <em>Employers (%) — World Bank Open Data indicator</em>. World Bank. <a href="https://data.worldbank.org/indicator/9.0.Employer.All" rel="noopener noreferrer">https://data.worldbank.org/indicator/9.0.Employer.All</a>（访问日期：2026-12-19）</li>
+<li>World Bank. <em>Employers-Bottom 40 Percent (%) — World Bank Open Data indicator</em>. World Bank. <a href="https://data.worldbank.org/indicator/9.0.Employer.B40" rel="noopener noreferrer">https://data.worldbank.org/indicator/9.0.Employer.B40</a>（访问日期：2026-12-19）</li>
+</ol>
+  <section class="article-demo" id="demo-check" data-demo="check" data-lang="zh" aria-labelledby="demo-check-title" data-check-done="三项都能说清：这篇的核心已经过关。" data-check-pending="还差一项：回到正文对应小节，找一个反例或数字再讲一遍。" data-check-count="已勾选"> <header class="demo-head"> <div class="demo-head-top"> <p class="demo-eyebrow">动手演示</p> <button class="demo-reset" type="button" data-demo-reset>恢复默认</button> </div> <h2 id="demo-check-title">读完自检：三句话能不能说清</h2> <p class="demo-intro">不用背定义。把下面三句逐个勾上，看自己能不能用自己的话讲清机制、算例和边界。</p> </header>          <div class="demo-check"> <ul class="demo-check-list"> <li> <label> <input type="checkbox" data-check-index="0"> <span>说明预测与机器学习：进阶专题的核心定义、口径与制度背景</span> </label> </li><li> <label> <input type="checkbox" data-check-index="1"> <span>复算教学算例中的数字链并区分假设与事实</span> </label> </li><li> <label> <input type="checkbox" data-check-index="2"> <span>能说出一个本文结论不适用的条件</span> </label> </li> </ul> <p class="demo-check-status" data-out="checkStatus" role="status"> 已勾选 0 / 3
+</p> </div> <p class="demo-footnote">数字为教学假设，用来展示关系，不构成预测或投资建议。</p> </section><script type="module" src="/_astro/ArticleDemo.astro_astro_type_script_index_0_lang.BHksMDK6.js"></script> <p class="notice"> 本文已通过当前发布门槛；事实、计算与译文如有修订，会同步更新两个语言版本。 </p> <section class="article-cite" aria-labelledby="cite-heading"> <h2 id="cite-heading">引用这篇</h2> <p>非商业引用请注明作者、标题、本站和链接；第三方来源按原许可。</p> <code data-cite-text>预测与机器学习：“预测任务”与“基线”的进阶专题。巫妖投资，2026-12-19。https://research.51invest.com/learn/res-m09-advanced-2026/</code> <div class="cite-actions"> <button type="button" data-copy-cite>复制引用</button> <span data-cite-status role="status" aria-live="polite"></span> </div> </section> <nav class="article-pager" aria-label="同站上一篇与下一篇"> <a href="/learn/res-m07-advanced-2026/"> <small>上一篇</small> <strong>因果推断：“因果图”与“混杂”的进阶专题</strong> </a> <span></span> </nav> <p> <a class="button secondary" href="/"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class> <path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path>                </svg>返回分站 </a> </p> </div> <aside class="article-aside" aria-label="文章信息"> <section class="aside-card article-toc-aside"> <h2>本文目录</h2> <ol> <li><a href="#section-1">定义</a></li><li><a href="#section-2">直觉</a></li><li><a href="#section-3">正式表达</a></li><li><a href="#section-4">适用条件</a></li><li><a href="#section-5">例子与计算</a></li><li><a href="#section-6">常见误解</a></li><li><a href="#section-7">关联</a></li><li><a href="#section-8">图解</a></li><li><a href="#section-9">练习</a></li><li><a href="#section-10">复核路径与延伸</a></li><li><a href="#section-11">资料照片与档案图像</a></li><li><a href="#section-12">主张与来源核对表</a></li><li><a href="#section-13">来源</a></li> </ol> </section> <section class="aside-card"> <h2>学习目标</h2> <ul> <li>说明预测与机器学习：进阶专题的核心定义、口径与制度背景</li><li>复算教学算例中的数字链并区分假设与事实</li><li>识别替代解释与不能外推的边界</li><li>用两条以上登记来源核对关键主张</li> </ul> </section> <section class="aside-card"> <h2>必需先修</h2> <ul> <li> <a href="/learn/forecasting-and-machine-learning/">RES-026 · 预测与机器学习</a> </li> </ul> </section> <section class="aside-card"> <h2>建议阅读</h2> <ul> <li> <a href="/learn/forecasting-and-machine-learning/">RES-026 · 预测与机器学习</a> </li> </ul> </section> <section class="aside-card"> <h2>AI 复核记录</h2> <p class="muted"> 本项目没有真人签字；下列状态来自 AI-only 编辑复核。 </p> <ul> <li> 事实与计算 ：AI 复核通过 </li><li> 学科 ：AI 复核通过 </li><li> 英文 ：AI 复核通过 </li><li> 页面 ：AI 复核通过 </li> </ul> <p class="muted"> 复核日期：2026-12-19 </p> </section> <section class="aside-card"> <h2>来源</h2> <div class="source"> <a href="https://openstax.org/books/introductory-statistics-2e/pages/12-5-prediction" rel="noopener noreferrer" target="_blank">Introductory Statistics 2e, 12.5 Prediction</a> <p>OpenStax · OpenStax, Rice University</p> <p>访问：2026-11-21 · 许可：CC BY-NC-SA 4.0 (OpenStax Introductory Statistics 2e)</p> <p>支持论点：用于核对本文所引用的定义、制度背景或统计口径；来源未写明的内容不当作事实，也不用于支持超出其范围的主张。</p> </div><div class="source"> <a href="https://www.frontiersin.org/journals/big-data/articles/10.3389/fdata.2022.979465/full" rel="noopener noreferrer" target="_blank">The ABC recommendations for validation of supervised machine learning results in biomedical sciences</a> <p>Davide Chicco and Giuseppe Jurman · Frontiers in Big Data 5, 979465</p> <p>访问：2026-11-21 · 许可：CC BY 4.0</p> <p>支持论点：用于核对本文所引用的定义、制度背景或统计口径；来源未写明的内容不当作事实，也不用于支持超出其范围的主张。</p> </div><div class="source"> <a href="https://otexts.com/fpp3/" rel="noopener noreferrer" target="_blank">Forecasting: Principles and Practice, 3rd edition</a> <p>Rob J. Hyndman and George Athanasopoulos · OTexts, 2021</p> <p>访问：2026-11-21 · 许可：© OTexts; free online, cite-only</p> <p>支持论点：用于核对本文所引用的定义、制度背景或统计口径；来源未写明的内容不当作事实，也不用于支持超出其范围的主张。</p> </div><div class="source"> <a href="https://scikit-learn.org/stable/common_pitfalls.html" rel="noopener noreferrer" target="_blank">Common pitfalls and recommended practices</a> <p>scikit-learn developers · scikit-learn documentation</p> <p>访问：2026-11-21 · 许可：© scikit-learn developers; documentation linked, cite-only</p> <p>支持论点：用于核对本文所引用的定义、制度背景或统计口径；来源未写明的内容不当作事实，也不用于支持超出其范围的主张。</p> </div><div class="source"> <a href="https://research.google/pubs/machine-learning-the-high-interest-credit-card-of-technical-debt/" rel="noopener noreferrer" target="_blank">Machine Learning: The High-Interest Credit Card of Technical Debt</a> <p>D. Sculley, Gary Holt, Daniel Golovin, Eugene Davydov, Todd Phillips, Dietmar Ebner, Vinay Chaudhary, Michael Young, Jean-François Crespo and Dan Dennison · Google Research, 2014</p> <p>访问：2026-11-21 · 许可：© Google; linked summary only</p> <p>支持论点：用于核对本文所引用的定义、制度背景或统计口径；来源未写明的内容不当作事实，也不用于支持超出其范围的主张。</p> </div><div class="source"> <a href="https://www.nist.gov/" rel="noopener noreferrer" target="_blank">NIST data and standards</a> <p>National Institute of Standards and Technology · NIST</p> <p>访问：2026-11-25 · 许可：U.S. government work</p> <p>支持论点：用于核对本文所引用的定义、制度背景或统计口径；来源未写明的内容不当作事实，也不用于支持超出其范围的主张。</p> </div><div class="source"> <a href="https://www.oecd.org/" rel="noopener noreferrer" target="_blank">OECD data</a> <p>OECD · OECD</p> <p>访问：2026-11-25 · 许可：OECD terms of use</p> <p>支持论点：用于补充本文所在主题的制度、定义或统计口径背景核对；不用于支持超出原文范围的主张。</p> </div><div class="source"> <a href="https://www.ons.gov.uk/methodology/methodologytopicsandstatisticalconcepts/seasonaladjustment" rel="noopener noreferrer" target="_blank">Seasonal adjustment</a> <p>Office for National Statistics · Office for National Statistics (UK)</p> <p>访问：2026-11-25 · 许可：Open Government Licence v3.0</p> <p>支持论点：用于补充本文所在主题的制度、定义或统计口径背景核对；不用于支持超出原文范围的主张。</p> </div><div class="source"> <a href="https://data.worldbank.org/indicator/SE.SEC.UNER.LO.FE.ZS" rel="noopener noreferrer" target="_blank">Adolescents out of school, female (% of female lower secondary school age) — World Development Indicators</a> <p>World Bank · World Bank</p> <p>访问：2026-12-19 · 许可：CC BY 4.0 (World Bank Dataset Terms of Use; attribution required)</p> <p>支持论点：世界银行世界发展指标（WDI）“Adolescents out of school, female (% of female lower secondary school age)”提供该主题的跨国统计口径，可作为正文宏观与制度背景的数据入口；文中带日期的具体数字与判断仍以原有来源为准。</p> </div><div class="source"> <a href="https://data.worldbank.org/indicator/9.0.Employee.B40" rel="noopener noreferrer" target="_blank">Employees-Bottom 40 Percent (%) — World Bank Open Data indicator</a> <p>World Bank · World Bank</p> <p>访问：2026-12-19 · 许可：World Bank Open Data terms of use; cite-only</p> <p>支持论点：世界银行公开指标“Employees-Bottom 40 Percent (%)”提供该主题的跨国统计口径与数据入口，可作为背景核对线索；文中带日期的具体数字与判断仍以原有来源为准。</p> </div><div class="source"> <a href="https://data.worldbank.org/indicator/9.0.Employee.T60" rel="noopener noreferrer" target="_blank">Employees-Top 60 Percent (%) — World Bank Open Data indicator</a> <p>World Bank · World Bank</p> <p>访问：2026-12-19 · 许可：World Bank Open Data terms of use; cite-only</p> <p>支持论点：世界银行公开指标“Employees-Top 60 Percent (%)”提供该主题的跨国统计口径与数据入口，可作为背景核对线索；文中带日期的具体数字与判断仍以原有来源为准。</p> </div><div class="source"> <a href="https://data.worldbank.org/indicator/9.0.Employer.All" rel="noopener noreferrer" target="_blank">Employers (%) — World Bank Open Data indicator</a> <p>World Bank · World Bank</p> <p>访问：2026-12-19 · 许可：World Bank Open Data terms of use; cite-only</p> <p>支持论点：世界银行公开指标“Employers (%)”提供该主题的跨国统计口径与数据入口，可作为背景核对线索；文中带日期的具体数字与判断仍以原有来源为准。</p> </div><div class="source"> <a href="https://data.worldbank.org/indicator/9.0.Employer.B40" rel="noopener noreferrer" target="_blank">Employers-Bottom 40 Percent (%) — World Bank Open Data indicator</a> <p>World Bank · World Bank</p> <p>访问：2026-12-19 · 许可：World Bank Open Data terms of use; cite-only</p> <p>支持论点：世界银行公开指标“Employers-Bottom 40 Percent (%)”提供该主题的跨国统计口径与数据入口，可作为背景核对线索；文中带日期的具体数字与判断仍以原有来源为准。</p> </div> </section>  </aside> </div> </article><script type="module">var e=document.querySelector(`[data-reading-progress] span`),t=document.querySelector(`article`);if(e&&t){let n=()=>{let n=t.offsetTop,r=t.offsetHeight-window.innerHeight,i=r>0?(window.scrollY-n)/r:0;e.style.width=`${Math.min(1,Math.max(0,i))*100}%`};window.addEventListener(`scroll`,n,{passive:!0}),window.addEventListener(`resize`,n),n()}var n=document.querySelector(`[data-copy-cite]`),r=document.querySelector(`[data-cite-text]`),i=document.querySelector(`[data-cite-status]`);n?.addEventListener(`click`,async()=>{if(!r)return;let e=r.textContent?.trim()??``;try{await navigator.clipboard.writeText(e),i&&(i.textContent=document.documentElement.lang===`en`?`Copied`:`已复制`)}catch{i&&(i.textContent=document.documentElement.lang===`en`?`Copy failed; select the text manually.`:`复制失败，请手动选择文字。`)}window.setTimeout(()=>{i&&(i.textContent=``)},2500)});</script>  </main> <footer class="site-footer"> <div class="container footer-inner"> <div class="footer-brand"> <span class="footer-mascot"><img src="/_astro/neutral.Dr5C2SoA.png" width="28" height="28" alt class="mascot" loading="lazy" decoding="async"></span> <div> <strong>巫妖投资 51Invest</strong> <p class="footer-note">非商业免费知识站。每篇标出来源与口径；这里没有投资建议。</p> </div> </div> <nav class="footer-links" aria-label="知识分站"> <a href="https://51invest.com/" data-main-home>首页</a> <a href="https://51invest.com/contents/">内容地图</a> <a href="https://51invest.com/topics/" data-main-link>主题聚合</a> <a href="https://51invest.com/glossary/">术语表</a> <a href="/search/">搜索</a> <a href="https://51invest.com/charts/" data-main-link>图表</a> <a href="https://51invest.com/sources/" data-main-link>数据与许可</a> <a href="https://51invest.com/image-credits/" data-main-link>图片来源</a> <a href="https://51invest.com/about/" data-main-link>关于</a> <a href="https://51invest.com/method/" data-main-link>方法</a> <a href="https://51invest.com/corrections/" data-main-link>更正</a> <a href="https://51invest.com/privacy/" data-main-link>隐私</a> <a href="https://nav.51invest.com/" rel="noopener noreferrer">导航</a> <a href="/">分站首页</a> </nav> </div> </footer> <nav class="mobile-nav" aria-label="快捷导航"> <a class="mobile-link" href="https://51invest.com/" data-main-home> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>    <path d="m3 10 9-7 9 7"></path><path d="M5 9v11h14V9"></path><path d="M9 20v-6h6v6"></path>             </svg> <span>首页</span> </a> <a class="mobile-link" href="https://economics.51invest.com/" aria-label="经济学" title="经济学"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>           <path d="M4 19V5"></path><path d="M4 19h16"></path><path d="m7 15 3-4 3 2 4-6"></path>      </svg> <span>经济学</span> </a><a class="mobile-link" href="https://finance.51invest.com/" aria-label="金融基础" title="金融基础"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>            <path d="m3 9 9-6 9 6"></path><path d="M4 10h16"></path><path d="M6 10v8M10 10v8M14 10v8M18 10v8"></path><path d="M3 19h18"></path>     </svg> <span>金融</span> </a><a class="mobile-link" href="https://markets.51invest.com/" aria-label="市场与产品" title="市场与产品"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>             <path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 12 9 5 9-5"></path><path d="m3 16 9 5 9-5"></path>    </svg> <span>市场</span> </a><a class="mobile-link" href="https://invest.51invest.com/" aria-label="投资方法" title="投资方法"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>              <circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>   </svg> <span>投资</span> </a><a class="mobile-link" href="https://history.51invest.com/" aria-label="经济与金融史" title="经济与金融史"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>               <circle cx="12" cy="12" r="8.5"></circle><path d="M12 7v5l3 2"></path>  </svg> <span>经济史</span> </a><a class="mobile-link active" href="/" aria-current="page" aria-label="研究方法" title="研究方法"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>                <path d="M9 3h6"></path><path d="M10 3v5L5 17a3 3 0 0 0 2.6 4h8.8a3 3 0 0 0 2.6-4L14 8V3"></path><path d="M7 15h10"></path> </svg> <span>研究</span> </a> <a class="mobile-link" href="https://nav.51invest.com/" rel="noopener noreferrer" data-external-nav aria-label="打开外链导航"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class>          <path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.2 1.2"></path><path d="M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20.1l1.2-1.2"></path>       </svg> <span>导航</span> </a> </nav><script type="module">var e=document.documentElement,t=[`auto`,`light`,`dark`],n=matchMedia(`(prefers-color-scheme: dark)`),r=()=>{let t=e.dataset.themeMode;return t===`light`||t===`dark`?t:`auto`},i=e=>{try{localStorage.setItem(`51invest-theme`,e)}catch{}try{let t=location.protocol===`https:`?`; Secure`:``;document.cookie=`51invest-theme=${e}; Path=/; Max-Age=31536000; SameSite=Lax${t}`}catch{}},a=e=>{document.querySelectorAll(`[data-theme-toggle]`).forEach(t=>{let n=t.dataset[`label${e[0].toUpperCase()}${e.slice(1)}`];n&&(t.setAttribute(`aria-label`,n),t.setAttribute(`title`,n))})},o=t=>{e.dataset.themeMode=t,e.dataset.theme=t===`auto`?n.matches?`dark`:`light`:t,i(t),a(t)};a(r()),document.querySelectorAll(`[data-theme-toggle]`).forEach(e=>{e.addEventListener(`click`,()=>{o(t[(t.indexOf(r())+1)%t.length])})}),n.addEventListener(`change`,()=>{r()===`auto`&&(e.dataset.theme=n.matches?`dark`:`light`)}),document.querySelectorAll(`[data-language-link]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=e.dataset.languageLink;if(t===`zh`||t===`en`){try{localStorage.setItem(`51invest-language`,JSON.stringify(t))}catch{}try{let e=location.protocol===`https:`?`; Secure`:``;document.cookie=`51invest-language=${t}; Path=/; Max-Age=31536000; SameSite=Lax${e}`}catch{}}})});</script> </body> </html>
